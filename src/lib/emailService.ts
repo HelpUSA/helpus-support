@@ -12,7 +12,8 @@ export interface EmailLog {
   recipient: string;
   subject: string;
   htmlBody: string;
-  status: 'sent' | 'queued' | 'simulated';
+  status: 'sent' | 'queued' | 'simulated' | 'failed';
+  error?: string;
   timestamp: string;
 }
 
@@ -275,9 +276,14 @@ class EmailNotificationService {
           ...(attachments && attachments.length > 0 ? { attachments } : {}),
         });
         log.status = 'sent';
-      } catch (err) {
+      } catch (err: any) {
+        const errMsg = err?.message || String(err);
         console.error('Error sending email via SMTP:', err);
+        log.status = 'failed';
+        log.error = errMsg;
       }
+    } else {
+      log.error = 'SMTP não configurado (SMTP_USER ou SMTP_PASS ausente).';
     }
 
     this.logs.unshift(log);

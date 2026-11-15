@@ -77,11 +77,23 @@ export async function POST(
       extraAttachments.length > 0 ? extraAttachments : undefined
     );
 
+    if (emailLog.status !== 'sent') {
+      return NextResponse.json(
+        {
+          success: false,
+          error: emailLog.error || `Falha no disparo SMTP (status: ${emailLog.status}).`,
+          status: emailLog.status,
+          log: emailLog,
+        },
+        { status: 502, headers: ANTI_CACHE_HEADERS }
+      );
+    }
+
     return NextResponse.json({
       success: true,
       message: `E-mail enviado com sucesso para ${emailLog.recipient}`,
       log: emailLog,
-    });
+    }, { headers: ANTI_CACHE_HEADERS });
   } catch (error: any) {
     console.error('Erro na rota de envio de email:', error);
     return NextResponse.json(

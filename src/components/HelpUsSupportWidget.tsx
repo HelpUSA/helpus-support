@@ -76,8 +76,6 @@ export default function HelpUsSupportWidget({
   useEffect(() => {
     if (isOpen) {
       fetchTickets();
-      const interval = setInterval(fetchTickets, 3000);
-      return () => clearInterval(interval);
     }
   }, [isOpen, tenantId]);
 

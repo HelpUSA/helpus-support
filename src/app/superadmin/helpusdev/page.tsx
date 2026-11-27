@@ -168,13 +168,7 @@ export default function HelpUSDevSuperAdminControlCenterPage() {
 
   useEffect(() => {
     initializeAndLoad();
-    const timer = setInterval(() => {
-      if (sessionToken) {
-        fetchDashboardEndpoints(sessionToken).catch((e) => setErrorMsg(e?.message || 'Erro de atualização'));
-      }
-    }, 10000);
-    return () => clearInterval(timer);
-  }, [initializeAndLoad, sessionToken, fetchDashboardEndpoints]);
+  }, [initializeAndLoad]);
 
   const handleDispatchIntent = async (
     verb: 'pause' | 'resume' | 'reprioritize' | 'request_diagnostics',

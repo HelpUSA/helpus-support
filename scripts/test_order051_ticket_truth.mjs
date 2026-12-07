@@ -4,9 +4,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'helpus-order051-'));
-const keys=['HELPUS_DB_FILE','VERCEL','GITHUB_TOKEN','GH_TOKEN','SERVICE_WORKER_GITHUB_TOKEN'];
+const keys=['HELPUS_DB_FILE','VERCEL','GITHUB_TOKEN','GH_TOKEN','SERVICE_WORKER_GITHUB_TOKEN','EVENT_HMAC_SECRET','SESSION_SECRET'];
 const oldEnv=Object.fromEntries(keys.map(k=>[k,process.env[k]]));
 process.env.HELPUS_DB_FILE=path.join(dir,'tickets.json');process.env.VERCEL='1';
+process.env.EVENT_HMAC_SECRET ||= 'isolated_order051_test_hmac_32bytes_0000000000';
+process.env.SESSION_SECRET ||= 'isolated_order051_test_session_32bytes_000000';
 for(const k of ['GITHUB_TOKEN','GH_TOKEN','SERVICE_WORKER_GITHUB_TOKEN'])delete process.env[k];
 try {
   const {TicketStore}=await import('../src/lib/store.ts');

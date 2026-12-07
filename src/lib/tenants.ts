@@ -1,6 +1,7 @@
 import { Tenant } from '@/types/ticket';
 
 export const INITIAL_TENANTS: Tenant[] = [
+  { id: 'gerentehelpus', name: 'Gerente Geral HelpUS', slug: 'gerentehelpus', domain: 'gerente.helpusbr.com', primaryColor: '#0f172a', apiKey: 'ger_live_000', createdAt: '2026-12-05T10:00:00Z' },
   { id: 'advert', name: 'Advert Marketing', slug: 'advert', domain: 'advert.helpusbr.com', primaryColor: '#3b82f6', apiKey: 'adv_live_001', createdAt: '2026-09-01T10:00:00Z' },
   { id: 'aidoctor', name: 'AIDoctor', slug: 'aidoctor', domain: 'aidoctor.helpusbr.com', primaryColor: '#0ea5e9', apiKey: 'aid_live_048', createdAt: '2026-10-25T10:00:00Z' },
   { id: 'ai-engine', name: 'AI Engine Core', slug: 'ai-engine', domain: 'ai.helpusbr.com', primaryColor: '#8b5cf6', apiKey: 'aie_live_002', createdAt: '2026-09-01T10:00:00Z' },

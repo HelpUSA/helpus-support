@@ -85,6 +85,13 @@ export default function Navbar({
             <span className="hidden sm:inline">Control Center</span>
             <span className="sm:hidden">Painel</span>
           </Link>
+          <Link
+            href="/superadmin/retomada"
+            className="flex items-center gap-1.5 px-2.5 md:px-3 py-2 text-emerald-400 bg-emerald-500/10 rounded-xl border border-emerald-500/20 hover:bg-emerald-500/20 transition-all"
+          >
+            <span className="hidden sm:inline">Retomada WA</span>
+            <span className="sm:hidden">WA</span>
+          </Link>
         </div>
       </div>
     </header>
